@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>    
+</head>
+<body>
+    <form method="post"> 
+    {% csrf_token %}
+    <h1>Employee List</h1>
+    <label for="empname">Employee Name:</label>
+    <input type="text" id="empname" name="empname" value="{{ employee.empname }}"><br><br>
+    <label for="empemail">Employee Email:</label>
+    <input type="text" id="empemail" name="empemail" value="{{ employee.empemail }}"><br><br>   
+    <button type="submit">Update Employee</button>  
+    </form>
+    {% for message in messages %}
+        <p>{{ message }}</p>
+    {% endfor %}
+</body>
+</html>

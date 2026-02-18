@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+</head>
+<body>
+
+    <h2>Registration Form</h2>
+
+    <form onsubmit="showAlert(); return false;">
+        <!-- Name -->
+        <label>Name:</label>
+        <input type="text" name="name" required><br><br>
+
+        <!-- Email -->
+        <label>Email:</label>
+        <input type="email" name="email" required><br><br>
+
+        <!-- Mobile Number -->
+        <label>Mobile Number:</label>
+        <input type="text" name="mobile" required><br><br>
+
+        <!-- DOB -->
+        <label>Date of Birth:</label>
+        <input type="date" name="dob" required><br><br>
+
+        <!-- Gender -->
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <br><br>
+
+        <!-- Course Dropdown -->
+        <label>Course:</label>
+        <select name="course" required>
+            <option value="">Select Course</option>
+            <option>B.Tech</option>
+            <option>MCA</option>
+            <option>BSc</option>
+            <option>MBA</option>
+        </select>
+        <br><br>
+
+        <!-- Skills -->
+        <label>Skills:</label><br>
+        <input type="checkbox" name="skills" value="HTML"> HTML<br>
+        <input type="checkbox" name="skills" value="CSS"> CSS<br>
+        <input type="checkbox" name="skills" value="JavaScript"> JavaScript<br><br>
+
+        <!-- Feedback -->
+        <label>Feedback:</label><br>
+        <textarea name="feedback" rows="4" cols="40"></textarea><br><br>
+
+        <!-- Submit -->
+        <button type="submit">Submit</button>
+    </form>
+
+    <script>
+        function showAlert() {
+            alert("Form submitted successfully!");
+        }
+    </script>
+
+</body>
+</html>

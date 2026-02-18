@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Form</title>
+    <script>
+        function showAlert() {
+            alert("Message sent!");
+        }
+        function SubmitData() {
+        alert("Data Submitted Successfully");
+        }
+
+        
+    </script>
+</head>
+<body>
+
+    <h2>Contact Us</h2>
+
+    <form onsubmit="showAlert(); return false;">
+        <label name="fullname">Full Name:</label><br>
+        <input type="text" name="fullname" required><br><br>
+
+        <label name="email">Email:</label><br>
+        <input type="email" name="email" required><br><br>
+
+        <label name="message" >Message:</label><br>
+        <textarea name="message" rows="4" cols="30" required></textarea><br><br>
+
+        <button type="submit" (click)="SubmitData()">Submit</button>
+    </form>
+    {% if name and email %}
+        <h3>Submitted Information:</h3>
+        <p>Name: {{ name }}</p>
+        <p>Email: {{ email }}</p>
+    {% endif %}
+    
+
+</body>
+</html>

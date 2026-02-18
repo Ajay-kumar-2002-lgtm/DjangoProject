@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insert Employee</title>
+</head>
+<body>
+    <h1>Insert Employee</h1>
+    <form method="post" encytype="multipart/form-data">
+        {% csrf_token %}
+        <label for="empid">Employee ID:</label>
+        <input type="text" id="empid" name="empid"><br><br>
+        <label for="empname">Employee Name:</label>
+        <input type="text" id="empname" name="empname"><br><br>
+        <label for="empemail">Employee Email:</label>
+        <input type="email" id="empemail" name="empemail"><br><br>
+        <label for="dept_id">Department:</label>
+        <select id="dept_id" name="dept_id">
+            {% for dept in departments %}
+                <option value="{{ dept.deptid }}">{{ dept.deptname }}</option>
+            {% endfor %}
+        </select><br><br>
+        <label for ="profilepic">Profile Picture:</label>
+        <input type="file" id="profilepic" name="profilepic"><br><br>
+        <label for ="profilevideo">Profile Video:</label>   
+        <input type="file" id="profilevideo" name="profilevideo"><br><br>
+        <input type="submit" value="Submit">
+    </form>
+    {% for message in messages %}
+        <p style="color:green;">{{ message }}</p>
+    {% endfor %}
+</body>
+</html>

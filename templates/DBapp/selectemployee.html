@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee List</title>    
+</head>
+<body>
+    <h1>Employee List</h1>
+    <table border="1" cellpadding="5" cellspacing="0">
+        <tr>
+            <th>Employee ID</th>
+            <th>Employee Name</th>
+            <th>Employee Email</th>
+            <th>Department</th>
+            <th>profilepic</th>
+            <th>profilevideo</th>
+        </tr>
+        {% for emp in employees %}
+        <tr>
+            <td>{{ emp.empid }}</td>
+            <td><a href="/updateemployee/{{ emp.empid }}/">{{ emp.empname }}</a></td>
+            <td>{{ emp.empemail }}</td>
+            <td>{{ emp.dept_id.deptname }}</td>
+            <td>
+                {% if emp.profilepic %}
+                    <img src="{{ emp.profilepic.url }}" alt="Profile Picture" width="100">
+                {% else %}
+                    No Picture
+                {% endif %}
+            </td>
+            <td>
+                {% if emp.profilevideo %}
+                    <a href="{{ emp.profilevideo.url }}">View Video</a>
+                {% else %}
+                    No Video
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

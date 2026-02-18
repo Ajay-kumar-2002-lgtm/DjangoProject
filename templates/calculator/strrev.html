@@ -1,0 +1,21 @@
+<!DOCTYPE html> 
+{% load static%}
+<html>
+<head>  
+    <link rel="stylesheet" type="text/css" href="{% static 'css/main.css' %}">
+    <title>String Reverser</title>
+</head>
+<body>
+    <h1>String Reverser</h1>
+    <form method="POST">
+        {% csrf_token %}
+        <label for="input_str">Enter a string:</label>
+        <input type="text" id="input_str" name="input_str" required>
+        <button type="submit">Reverse</button>
+    </form>
+    {% if reversed_str %}
+        <h2>Reversed String:</h2>
+        <p>{{ reversed_str }}</p>
+    {% endif %}
+</body>
+</html>
